@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance App</title>
+  <style>
+    table, td, th {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Attendance</h2>
+
+  <div id="students"></div>
+
+  <h3>Final List</h3>
+  <table>
+    <tbody id="finalTable"></tbody>
+  </table>
+
+  <br>
+  <button onclick="resetAttendance()">Reset</button>
+
+  <script>
+    const students = ["Alice", "Bob", "Charlie"];
+    const attendance = {}; // acts like reducer state
+
+    function markPresent(name) {
+      attendance[name] = "Present";
+      renderTable();
+    }
+
+    function markAbsent(name) {
+      attendance[name] = "Absent";
+      renderTable();
+    }
+
+    function resetAttendance() {
+      for (let s of students) attendance[s] = "-";
+      renderTable();
+    }
+
+    function renderStudents() {
+      const div = document.getElementById("students");
+      div.innerHTML = "";
+
+      students.forEach(s => {
+        div.innerHTML += `
+          <div>
+            ${s}
+            <button onclick="markPresent('${s}')">Present</button>
+            <button onclick="markAbsent('${s}')">Absent</button>
+          </div>
+        `;
+      });
+    }
+
+    function renderTable() {
+      const table = document.getElementById("finalTable");
+      table.innerHTML = "";
+
+      students.forEach(s => {
+        table.innerHTML += `
+          <tr>
+            <td>${s}</td>
+            <td>${attendance[s] || "-"}</td>
+          </tr>
+        `;
+      });
+    }
+
+    // initial load
+    renderStudents();
+    resetAttendance();
+  </script>
+
+</body>
+</html>
